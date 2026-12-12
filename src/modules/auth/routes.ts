@@ -128,7 +128,7 @@ export async function authRoutes(app: FastifyInstance) {
       reply.setCookie(SESSION_COOKIE_NAME, token, {
         httpOnly: true,
         secure: env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: env.NODE_ENV === "production" ? "none" : "lax",
         path: "/",
         maxAge: env.SESSION_TTL_SECONDS,
       });
